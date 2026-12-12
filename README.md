@@ -43,7 +43,7 @@ The repository is published at:
 
 Created together with **GPT 6.3 Astera**.
 
-### GPT 6.3 Astera usage
+### GPT 6.3 Astra usage
 
 The recorded collaboration usage was:
 

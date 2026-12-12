@@ -43,4 +43,21 @@ The repository is published at:
 
 Created together with **GPT 6.3 Astera**.
 
+### GPT 6.3 Astera usage
+
+The recorded collaboration usage was:
+
+| Metric | Value |
+|---|---:|
+| Calls | 58 |
+| Requests per minute | 1 |
+| Tokens per minute | 33.1K |
+| Total tokens, including cache | 1.2M |
+| Input tokens | 1.2M |
+| Output tokens | 20.1K |
+| Cache tokens | 402.7K |
+| Cache hit rate | 34% |
+| Cache read tokens | 402.7K |
+| Cache write tokens | 0 |
+
 Built with [Three.js](https://threejs.org/), [Vite](https://vite.dev/), [Lucide](https://lucide.dev/), and [Fontsource](https://fontsource.org/).

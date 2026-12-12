@@ -1,0 +1,287 @@
+@import "@fontsource/lilita-one/latin-400.css";
+@import "@fontsource/fredoka/latin-600.css";
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: #16bcd1;
+  color: white;
+  margin: 0;
+  overflow: hidden;
+  touch-action: none;
+  font:
+    600 18px Fredoka,
+    sans-serif;
+}
+canvas {
+  display: block;
+}
+header,
+nav,
+.panel,
+button,
+#hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+header {
+  position: absolute;
+  top: 3.3vh;
+  left: 3.4%;
+  right: 3.4%;
+  justify-content: space-between;
+}
+h1 {
+  font: clamp(38px, 4.7vw, 80px)/1 "Lilita One";
+  letter-spacing: -0.035em;
+  margin: 0;
+  transform: rotate(-4deg);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.12em #08385a;
+  text-shadow:
+    0 0.08em #08385a,
+    0 0.12em #08385a,
+    0 0.18em 0.14em #00365260;
+}
+b {
+  font-weight: 400;
+  color: #ffdc3e;
+}
+button,
+.panel {
+  background: #073953ed;
+  border: 2px solid #ffffff66;
+  box-shadow:
+    0 4px 0 #04314c99,
+    0 8px 18px #00344833,
+    inset 0 2px 0 #ffffff21;
+  border-radius: 50px;
+  color: white;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  padding: 0;
+  width: 52px;
+  height: 52px;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+button:hover {
+  filter: brightness(1.24);
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(3px);
+}
+svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.6;
+}
+nav {
+  gap: 12px;
+}
+.scores {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 28px "Lilita One";
+  gap: 12px;
+  padding: 9px 25px;
+  min-width: 213px;
+}
+.scores svg {
+  color: #ffca22;
+  fill: #ffd632;
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px #d57614);
+}
+em {
+  height: 26px;
+  width: 2px;
+  background: #ffffff3d;
+  margin: 0 9px;
+}
+.apple {
+  width: 26px;
+  height: 24px;
+  background: radial-gradient(
+    ellipse at 28% 26%,
+    #fff 6%,
+    #ff7063 10%,
+    #ff302b 39%,
+    #cf0931 80%
+  );
+  border-radius: 48% 48% 50% 50%/40% 40% 68% 68%;
+  position: relative;
+  transform: rotate(-10deg);
+  margin-top: 5px;
+}
+.apple:before {
+  content: "";
+  position: absolute;
+  left: 53%;
+  top: -7px;
+  width: 12px;
+  height: 8px;
+  background: #89de30;
+  border-radius: 100% 0;
+}
+#menu {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+#play {
+  background: linear-gradient(#ffe967, #ffca23 72%);
+  border: 3px solid #fff7bc;
+  box-shadow:
+    0 5px #ec9010,
+    0 8px 0 #59330564,
+    0 12px 16px #16400157,
+    inset 0 3px #fff696;
+  color: #40250e;
+  font: clamp(28px, 4.4vh, 46px) "Lilita One";
+  height: clamp(56px, 8.7vh, 88px);
+  width: clamp(192px, 26vh, 280px);
+  gap: 13px;
+  margin: auto;
+}
+#play svg {
+  fill: #40250e;
+  stroke-width: 4;
+  width: 0.68em;
+  height: 0.68em;
+}
+#hint {
+  margin-top: 21px;
+  text-shadow:
+    0 2px 3px #193f0b,
+    0 0 6px #133f16;
+  font-size: 17px;
+}
+kbd {
+  font: 600 15px Fredoka;
+  padding: 2px 6px;
+  color: #123a32;
+  background: #fffffff2;
+  text-shadow: none;
+  border-radius: 6px;
+  box-shadow: 0 3px #15432977;
+}
+aside {
+  position: absolute;
+  bottom: 3.1%;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 6px;
+  padding: 1px 3px;
+}
+aside button {
+  width: 39px;
+  height: 39px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+#world {
+  min-width: 124px;
+  text-align: center;
+}
+#message {
+  font: clamp(32px, 6vh, 72px) "Lilita One";
+  text-shadow: 0 4px #103450;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 6px #103450;
+  margin-bottom: 18px;
+}
+#message:empty,
+.touch,
+[hidden] {
+  display: none !important;
+}
+body:has(#message:not(:empty)) #menu {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+body:has(#message:not(:empty)) #game {
+  filter: brightness(0.68);
+}
+@media (pointer: coarse) {
+  .desktop {
+    display: none;
+  }
+  .touch {
+    display: block !important;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    top: 20px;
+  }
+  button {
+    width: 42px;
+    height: 42px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .scores {
+    font-size: 22px;
+    gap: 7px;
+    padding: 7px 13px;
+    min-width: 145px;
+    top: 62px;
+  }
+  .scores svg {
+    width: 24px;
+  }
+  em {
+    margin: 0 6px;
+  }
+  #menu {
+    top: 70%;
+  }
+  #play {
+    height: 60px;
+    font-size: 31px;
+  }
+  #hint {
+    font-size: 15px;
+  }
+}
+@media (max-height: 570px) {
+  #hint {
+    display: none;
+  }
+  #play {
+    height: 44px;
+    font-size: 24px;
+    width: 150px;
+  }
+  aside {
+    bottom: 3%;
+    left: auto;
+    right: 2%;
+    transform: none;
+  }
+  .scores {
+    top: 0;
+    font-size: 20px;
+    padding: 4px 14px;
+    min-width: 150px;
+  }
+  header button {
+    width: 39px;
+    height: 39px;
+  }
+}

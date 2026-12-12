@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1,user-scalable=no"
+    />
+    <title>Snake 3D • Paradise Islands</title>
+  </head>
+  <body>
+    <main id="game"></main>
+    <header>
+      <h1>Snake <b>3D</b></h1>
+      <div class="panel scores">
+        <i class="apple"></i><span id="score">0</span><em></em
+        ><i data-lucide="crown"></i><span id="best">0</span>
+      </div>
+      <nav>
+        <button id="sound" aria-label="Mute sound"></button
+        ><button id="pause" aria-label="Pause game"></button>
+      </nav>
+    </header>
+    <div id="menu">
+      <div id="message"></div>
+      <button id="play"></button>
+      <div id="hint">
+        <span class="desktop"
+          ><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or
+          <kbd>WASD</kbd> to move</span
+        ><span class="touch">Swipe to move</span>
+      </div>
+    </div>
+    <aside class="panel">
+      <button id="prev" aria-label="Previous island">
+        <i data-lucide="chevron-left"></i></button
+      ><span id="world"></span
+      ><button id="next" aria-label="Next island">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </aside>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

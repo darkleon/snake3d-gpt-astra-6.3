@@ -219,6 +219,7 @@ function draw(t) {
 function mode(s) {
   state = s;
   $("#menu").hidden = s === "run";
+  $("#controls").hidden = s !== "run";
   $("aside").hidden = s === "run" || s === "pause";
   $("#pause").replaceChildren(createElement(s === "pause" ? Play : Pause));
   $("#pause").ariaLabel = s === "pause" ? "Resume game" : "Pause game";
@@ -281,21 +282,34 @@ addEventListener("keydown", (e) => {
     else start();
   }
 });
+for (const button of document.querySelectorAll("#controls button")) {
+  const turn = () =>
+    steer(Number(button.dataset.x || 0), Number(button.dataset.z || 0));
+  button.onpointerdown = turn;
+  button.onclick = (e) => {
+    if (e.detail === 0) turn();
+  };
+}
 let origin;
 addEventListener("pointerdown", (e) => {
-  if (!e.target.closest("button")) origin = [e.clientX, e.clientY];
+  if (e.isPrimary && !e.target.closest("button"))
+    origin = [e.clientX, e.clientY];
 });
 addEventListener("pointermove", (e) => {
-  if (!origin) return;
+  if (!origin || !e.isPrimary) return;
   let x = e.clientX - origin[0],
     z = e.clientY - origin[1];
-  if (Math.max(Math.abs(x), Math.abs(z)) > 22) {
+  if (
+    Math.max(Math.abs(x), Math.abs(z)) > (e.pointerType === "touch" ? 15 : 22)
+  ) {
     Math.abs(x) > Math.abs(z) ? steer(Math.sign(x), 0) : steer(0, Math.sign(z));
     origin = [e.clientX, e.clientY];
   }
 });
-addEventListener("pointerup", () => (origin = null));
-addEventListener("pointercancel", () => (origin = null));
+for (const event of ["pointerup", "pointercancel"])
+  addEventListener(event, (e) => {
+    if (e.isPrimary) origin = null;
+  });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && state === "run") pause();
 });

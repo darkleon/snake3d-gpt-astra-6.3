@@ -28,8 +28,22 @@
         <span class="desktop"
           ><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or
           <kbd>WASD</kbd> to move</span
-        ><span class="touch">Swipe to move</span>
+        ><span class="touch">Swipe or tap the arrows to move</span>
       </div>
+    </div>
+    <div id="controls" role="group" aria-label="Steer snake" hidden>
+      <button aria-label="Left" data-x="-1">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button aria-label="Right" data-x="1">
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button aria-label="Up" data-z="-1">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button aria-label="Down" data-z="1">
+        <i data-lucide="chevron-right"></i>
+      </button>
     </div>
     <aside class="panel">
       <button id="prev" aria-label="Previous island">

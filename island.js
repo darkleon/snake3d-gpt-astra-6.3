@@ -43,7 +43,14 @@ function moveCamera(x, z, dt) {
 export function resize() {
   const a = innerWidth / innerHeight,
     angle = Math.min(0.91, Math.max(0.73, 1.37 - a * 0.34)),
-    h = Math.max(19 / a, (13 * Math.sin(angle)) / 0.686);
+    touch = matchMedia("(any-pointer: coarse)").matches,
+    boardHeight = touch
+      ? Math.min(
+          0.64,
+          1 - (2 * (Math.max(48, innerHeight * 0.1) + 12)) / innerHeight,
+        )
+      : 0.686,
+    h = Math.max(19 / a, (13 * Math.sin(angle)) / Math.max(0.48, boardHeight));
   elevation = angle;
   moveCamera(0, 0, 0);
   Object.assign(camera, {
@@ -52,12 +59,37 @@ export function resize() {
     top: h * 0.5,
     bottom: -h * 0.5,
   });
-  camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.4 : 1.8));
   renderer.setSize(innerWidth, innerHeight);
+  fitPad();
+}
+function fitPad() {
+  const pad = document.querySelector("#controls").getBoundingClientRect();
+  if (!pad.width) return;
+  const w = innerWidth,
+    h = innerHeight;
+  const landscape = w > h;
+  const right = landscape ? w - pad.left + 8 : 0;
+  const bottom = landscape ? 0 : h - pad.top + 8;
+  const top = landscape
+    ? 0
+    : document.querySelector(".scores").getBoundingClientRect().bottom + 10;
+  const span = Math.max(
+    camera.top * 2,
+    (19 * h) / (w - right),
+    (15 * Math.sin(elevation) * h) / (h - top - bottom),
+  );
+  const dx = right / 2,
+    dy = (bottom - top) / 2;
+  camera.left = ((-w / 2 + dx) * span) / h;
+  camera.right = ((w / 2 + dx) * span) / h;
+  camera.top = ((h / 2 - dy) * span) / h;
+  camera.bottom = ((-h / 2 - dy) * span) / h;
+  camera.updateProjectionMatrix();
 }
 resize();
 window.addEventListener("resize", resize);
+new ResizeObserver(resize).observe(document.querySelector("#controls"));
 export const V = (...a) => new T.Vector3(...a);
 export function group(parent, x = 0, y = 0, z = 0) {
   const g = new T.Group();
@@ -431,8 +463,8 @@ const clouds = Array.from({ length: 6 }, (_, i) => {
   return cloud;
 });
 function drift(t) {
-  const width = (camera.right * 2) / camera.zoom;
-  const height = (camera.top * 2) / camera.zoom;
+  const width = (camera.right - camera.left) / camera.zoom;
+  const height = (camera.top - camera.bottom) / camera.zoom;
   clouds.forEach((cloud, i) => {
     const side = i % 2 ? 1 : -1;
     const size = [4.6, 6, 5.2, 4][i % 4];

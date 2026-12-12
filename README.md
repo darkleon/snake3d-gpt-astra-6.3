@@ -61,3 +61,20 @@ The recorded collaboration usage was:
 | Cache write tokens | 0 |
 
 Built with [Three.js](https://threejs.org/), [Vite](https://vite.dev/), [Lucide](https://lucide.dev/), and [Fontsource](https://fontsource.org/).
+
+
+## Prompt
+Create a beautiful, polished, AAA-style 3D Snake game with vivid environments and smooth animations. Build it as a playable browser game that works on desktop, phones, and
+ tablets.
+
+ Include:
+
+ - Three distinctive island environments with colorful scenery, tropical palms, plants, rocks, sandy shores, and animated water.
+ - A smoothly animated 3D snake and collectible fruit, with satisfying movement, eating effects, and sound.
+ - A dynamic camera that gently rotates as the snake approaches each corner, while keeping the board visible.
+ - Wind-swaying palm leaves and soft, translucent clouds that drift across the scene.
+ - A polished, intuitive interface with score and high-score displays, sound controls, pause and restart, and island selection.
+ - Desktop controls: arrow keys and WASD.
+ - Mobile and tablet controls: a responsive directional pad suitable for one-thumb play, plus swipe controls. Keep controls accessible in both portrait and landscape without
+   obscuring gameplay.
+ - Responsive layouts, touch-friendly buttons, and graceful pause behavior when the page is hidden.
